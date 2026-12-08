@@ -1,4 +1,4 @@
-package LaunchService;
+package UnitTesting;
 
 class LaunchControllerTest {
 

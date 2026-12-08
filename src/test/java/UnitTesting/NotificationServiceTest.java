@@ -1,9 +1,8 @@
-package LaunchService;
+package UnitTesting;
 
 import application.NotificationService;
 import domain.Notification;
 import org.junit.jupiter.api.Test;
-import Strategy.ConsoleNotificationStrategy;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -13,9 +12,7 @@ class NotificationServiceTest {
     void shouldGenerateNotification() {
 
         NotificationService service =
-                new NotificationService(
-                        new ConsoleNotificationStrategy()
-                );
+                new NotificationService();
 
         Notification notification =
                 service.notifyMissionUpdate(

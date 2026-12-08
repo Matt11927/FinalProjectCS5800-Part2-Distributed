@@ -1,4 +1,4 @@
-package LaunchService;
+package UnitTesting;
 
 import Strategy.*;
 import domain.Notification;

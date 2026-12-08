@@ -1,15 +1,16 @@
 package application;
 
-import domain.Notification;
+import factory.ServiceFactory;
 import Strategy.NotificationStrategy;
+import domain.Notification;
 
 public class NotificationService {
 
     private final NotificationStrategy strategy;
 
-    public NotificationService(
-            NotificationStrategy strategy) {
-        this.strategy = strategy;
+    public NotificationService() {
+        this.strategy =
+                ServiceFactory.createNotificationStrategy();
     }
 
     public Notification notifyMissionUpdate(

@@ -1,4 +1,4 @@
-package LaunchService;
+package UnitTesting;
 
 import domain.Notification;
 import org.junit.jupiter.api.Test;
