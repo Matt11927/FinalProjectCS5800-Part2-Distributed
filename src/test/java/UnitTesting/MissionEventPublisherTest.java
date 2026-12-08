@@ -1,5 +1,6 @@
 package UnitTesting;
 
+import Infrastructure.RabbitMQPublisher;
 import application.MissionEventPublisher;
 import application.NotificationObserver;
 import domain.MissionUpdateEvent;

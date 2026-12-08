@@ -14,6 +14,8 @@ class SubscriptionServiceTest {
         SubscriptionService service =
                 new SubscriptionService();
 
+        service.getSubscriptions().clear();
+
         service.createSubscription(
                 new Subscription(
                         "1",
@@ -33,6 +35,8 @@ class SubscriptionServiceTest {
 
         SubscriptionService service =
                 new SubscriptionService();
+
+        service.getSubscriptions().clear();
 
         service.createSubscription(
                 new Subscription(

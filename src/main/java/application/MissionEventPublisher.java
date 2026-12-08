@@ -1,5 +1,6 @@
 package application;
 
+import Infrastructure.RabbitMQPublisher;
 import domain.MissionUpdateEvent;
 
 import java.util.ArrayList;
@@ -10,6 +11,18 @@ public class MissionEventPublisher {
     private final List<MissionObserver> observers =
             new ArrayList<>();
 
+    private RabbitMQPublisher publisher;
+
+    public MissionEventPublisher() {
+    }
+
+    public MissionEventPublisher(
+            RabbitMQPublisher publisher) {
+
+        this.publisher = publisher;
+    }
+
+
     public void attach(
             MissionObserver observer) {
 
@@ -18,6 +31,12 @@ public class MissionEventPublisher {
 
     public void publish(
             MissionUpdateEvent event) {
+
+        if (publisher != null) {
+            publisher.publish(
+                    event.getMissionName()
+            );
+        }
 
         for (MissionObserver observer : observers) {
             observer.update(event);

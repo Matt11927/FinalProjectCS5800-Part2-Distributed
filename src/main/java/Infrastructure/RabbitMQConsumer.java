@@ -13,7 +13,8 @@ public class RabbitMQConsumer {
     public void receive(String message) {
 
         System.out.println(
-                "Received: " + message
+                "Mission notification received: "
+                        + message
         );
     }
 }
