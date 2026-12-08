@@ -6,6 +6,7 @@ import application.LaunchFacade;
 import domain.Launch;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -17,14 +18,17 @@ public class LaunchController {
             new LaunchFacade(new SpaceXApiAdapter());
 
     @GetMapping("/launches")
-    public List<Launch> getLaunches() {
+    public List<Launch> getLaunches(
+
+            @RequestParam(
+                    required = false
+            ) String status) {
+
+        if (status != null) {
+            return launchFacade
+                    .getLaunchesByStatus(status);
+        }
+
         return launchFacade.getLaunches();
-    }
-
-    @GetMapping("/launches/{id}")
-    public Launch getLaunchById(
-            @PathVariable String id) {
-
-        return launchFacade.getLaunchById(id);
     }
 }

@@ -17,6 +17,17 @@ public class LaunchFacade {
         return adapter.fetchLaunches();
     }
 
+    public List<Launch> getLaunchesByStatus(
+            String status) {
+
+        return adapter.fetchLaunches()
+                .stream()
+                .filter(launch ->
+                        launch.getStatus()
+                                .equalsIgnoreCase(status))
+                .toList();
+    }
+
     public Launch getLaunchById(String id) {
 
         return adapter.fetchLaunches()

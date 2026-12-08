@@ -14,6 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class LaunchFacadeTest {
     private final SpaceXAdapter adapter = new MockSpaceXAdapter();
+
     @Test
     void shouldReturnLaunches() {
 
@@ -66,5 +67,33 @@ class LaunchFacadeTest {
                 launch.getMissionName()
         );
     }
+
+    @Test
+    void shouldFilterLaunchesByStatus() {
+
+        LaunchFacade facade =
+                new LaunchFacade(
+                        new MockSpaceXAdapter()
+                );
+
+        List<Launch> launches =
+                facade.getLaunchesByStatus(
+                        "Upcoming"
+                );
+
+        assertFalse(
+                launches.isEmpty()
+        );
+
+        assertTrue(
+                launches.stream()
+                        .allMatch(
+                                launch ->
+                                        launch.getStatus()
+                                                .equals("Upcoming")
+                        )
+        );
+    }
+
 
 }
