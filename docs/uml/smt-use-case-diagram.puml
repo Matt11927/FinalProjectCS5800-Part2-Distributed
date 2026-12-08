@@ -1,0 +1,29 @@
+@startuml
+'https://plantuml.com/use-case-diagram
+
+left to right direction
+
+actor User
+actor "SpaceX API\n(external REST API)" as SpaceX
+
+rectangle "Space Mission Tracker" {
+
+    usecase "UC-1 Browse\nUpcoming Launches" as UC1
+    usecase "UC-2 View Launch\nDetails" as UC2
+    usecase "UC-3 Subscribe to\nLaunch" as UC3
+    usecase "UC-4 View\nSubscriptions" as UC4
+    usecase "UC-5 Receive Mission\nUpdate Notification" as UC5
+
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+
+UC5 ..> UC3 : <<extend>>
+
+UC1 --> SpaceX
+UC2 --> SpaceX
+
+@enduml

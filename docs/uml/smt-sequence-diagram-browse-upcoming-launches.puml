@@ -1,0 +1,32 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+actor User
+
+participant LaunchController
+participant LaunchFacade
+participant CachedLaunchProxy
+participant SpaceXAdapter
+participant "SpaceX API"
+
+User -> LaunchController : GET /launches
+
+LaunchController -> LaunchFacade : getLaunches()
+
+LaunchFacade -> CachedLaunchProxy : getLaunches()
+
+CachedLaunchProxy -> SpaceXAdapter : fetchLaunches()
+
+SpaceXAdapter -> "SpaceX API" : Request Launch Data
+
+"SpaceX API" --> SpaceXAdapter : Launch Data
+
+SpaceXAdapter --> CachedLaunchProxy : Launches
+
+CachedLaunchProxy --> LaunchFacade : Launches
+
+LaunchFacade --> LaunchController : Launches
+
+LaunchController --> User : Launch List
+
+@enduml

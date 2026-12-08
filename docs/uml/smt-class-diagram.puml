@@ -1,0 +1,101 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+
+package "Domain" {
+
+class Launch {
+    +id : String
+    +missionName : String
+    +launchDate : String
+    +status : String
+}
+
+class Subscription {
+    +id : String
+    +launchId : String
+}
+
+class Notification {
+    +message : String
+}
+
+}
+
+package "Application" {
+
+class LaunchFacade {
+    +getLaunches()
+    +getLaunchById()
+}
+
+class SubscriptionService {
+    +subscribe()
+    +getSubscriptions()
+}
+
+class NotificationService {
+    +processNotification()
+}
+
+class ServiceFactory {
+    +createNotificationStrategy()
+}
+
+}
+
+package "Infrastructure" {
+
+class SpaceXAdapter {
+    +fetchLaunches()
+    +fetchLaunchById()
+}
+
+class CachedLaunchProxy {
+    +getLaunches()
+    +getLaunchById()
+}
+
+class RabbitMQConnectionManager {
+    -instance
+    +getInstance()
+}
+
+}
+
+package "Strategy Pattern" {
+
+interface NotificationStrategy {
+    +sendNotification()
+}
+
+class ConsoleNotificationStrategy {
+    +sendNotification()
+}
+
+}
+
+' Facade
+LaunchFacade --> CachedLaunchProxy
+
+' Proxy
+CachedLaunchProxy --> SpaceXAdapter
+
+' Factory
+ServiceFactory --> NotificationStrategy
+
+' Strategy
+NotificationStrategy <|.. ConsoleNotificationStrategy
+
+' Services
+SubscriptionService --> Subscription
+NotificationService --> Notification
+LaunchFacade --> Launch
+
+' Singleton
+NotificationService --> RabbitMQConnectionManager
+SubscriptionService ----> Subscription
+
+NotificationService ----> NotificationStrategy
+
+@enduml

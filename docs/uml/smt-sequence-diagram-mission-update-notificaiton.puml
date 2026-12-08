@@ -1,0 +1,17 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+participant "Launch Service"
+participant RabbitMQ
+participant NotificationService
+participant NotificationStrategy
+
+"Launch Service" -> RabbitMQ : Publish MissionUpdateEvent
+
+RabbitMQ -> NotificationService : Consume MissionUpdateEvent
+
+NotificationService -> NotificationStrategy : sendNotification()
+
+NotificationStrategy --> NotificationService : Notification Sent
+
+@enduml
