@@ -1,4 +1,11 @@
 package Infrastructure;
 
-public class SpaceXAdapter {
+import domain.Launch;
+
+import java.util.List;
+
+public interface SpaceXAdapter {
+
+    List<Launch> fetchLaunches();
+
 }
