@@ -1,4 +1,3 @@
 package controller;
 
-public class LaunchController {
-}
+public class LaunchController {}

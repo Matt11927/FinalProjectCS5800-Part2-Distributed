@@ -1,26 +1,19 @@
 package application;
 
+import Infrastructure.SpaceXAdapter;
 import domain.Launch;
 
 import java.util.List;
 
 public class LaunchFacade {
 
-    public List<Launch> getLaunches() {
+    private final SpaceXAdapter adapter;
 
-        return List.of(
-                new Launch(
-                        "1",
-                        "Starlink Mission",
-                        "2027-01-15",
-                        "Upcoming"
-                ),
-                new Launch(
-                        "2",
-                        "Falcon Heavy Mission",
-                        "2027-03-10",
-                        "Upcoming"
-                )
-        );
+    public LaunchFacade(SpaceXAdapter adapter) {
+        this.adapter = adapter;
+    }
+
+    public List<Launch> getLaunches() {
+        return adapter.fetchLaunches();
     }
 }

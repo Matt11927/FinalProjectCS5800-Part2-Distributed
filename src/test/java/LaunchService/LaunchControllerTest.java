@@ -1,0 +1,5 @@
+package LaunchService;
+
+class LaunchControllerTest {
+
+}

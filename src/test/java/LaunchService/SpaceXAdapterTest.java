@@ -23,7 +23,17 @@ class SpaceXAdapterTest {
     }
 
     @Test
-    void shouldContainLaunchNames() {
+    void shouldContainTwoLaunches() {
+
+        SpaceXAdapter adapter = new MockSpaceXAdapter();
+
+        List<Launch> launches = adapter.fetchLaunches();
+
+        assertEquals(2, launches.size());
+    }
+
+    @Test
+    void shouldContainStarlinkMission() {
 
         SpaceXAdapter adapter = new MockSpaceXAdapter();
 
