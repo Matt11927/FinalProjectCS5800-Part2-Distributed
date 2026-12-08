@@ -50,4 +50,21 @@ class LaunchFacadeTest {
                 launch.getStatus()
         );
     }
+
+    @Test
+    void shouldReturnLaunchById() {
+
+        LaunchFacade facade = new LaunchFacade(adapter);
+
+        Launch launch =
+                facade.getLaunchById("1");
+
+        assertNotNull(launch);
+
+        assertEquals(
+                "Starlink Mission",
+                launch.getMissionName()
+        );
+    }
+
 }
