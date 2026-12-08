@@ -1,6 +1,7 @@
 package controller;
 
 import Infrastructure.MockSpaceXAdapter;
+import Infrastructure.SpaceXApiAdapter;
 import application.LaunchFacade;
 import domain.Launch;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,7 +14,7 @@ import java.util.List;
 public class LaunchController {
 
     private final LaunchFacade launchFacade =
-            new LaunchFacade(new MockSpaceXAdapter());
+            new LaunchFacade(new SpaceXApiAdapter());
 
     @GetMapping("/launches")
     public List<Launch> getLaunches() {
