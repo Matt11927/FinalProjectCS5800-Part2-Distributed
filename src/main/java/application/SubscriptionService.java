@@ -7,7 +7,7 @@ import java.util.List;
 
 public class SubscriptionService {
 
-    private final List<Subscription>
+    private static final List<Subscription>
             subscriptions =
             new ArrayList<>();
 

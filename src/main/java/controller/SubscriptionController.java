@@ -13,10 +13,18 @@ public class SubscriptionController {
             new SubscriptionService();
 
     @PostMapping("/subscriptions")
-    public void createSubscription(
+    public Subscription createSubscription(
             @RequestBody Subscription subscription) {
 
+        System.out.println("POST RECEIVED");
+
         service.createSubscription(subscription);
+
+        System.out.println(
+                service.getSubscriptions().size()
+        );
+
+        return subscription;
     }
 
     @GetMapping("/subscriptions")
@@ -24,4 +32,7 @@ public class SubscriptionController {
 
         return service.getSubscriptions();
     }
+
+
+
 }

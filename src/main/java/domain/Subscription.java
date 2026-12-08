@@ -19,6 +19,19 @@ public class Subscription {
         this.status = status;
     }
 
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public void setLaunchId(String launchId) {
+        this.launchId = launchId;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+
     public String getId() {
         return id;
     }
