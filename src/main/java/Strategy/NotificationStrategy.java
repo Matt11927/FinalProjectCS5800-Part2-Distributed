@@ -1,4 +1,9 @@
 package Strategy;
 
-public class NotificationStrategy {
+import domain.Notification;
+
+public interface NotificationStrategy {
+
+    Notification createNotification(String message);
+
 }
