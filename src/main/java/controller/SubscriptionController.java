@@ -33,6 +33,19 @@ public class SubscriptionController {
         return service.getSubscriptions();
     }
 
+    @DeleteMapping("/subscriptions/{id}")
+    public String removeSubscription(
+            @PathVariable String id) {
+
+        boolean removed =
+                service.removeSubscription(id);
+
+        if (removed) {
+            return "Subscription removed";
+        }
+
+        return "Subscription not found";
+    }
 
 
 }

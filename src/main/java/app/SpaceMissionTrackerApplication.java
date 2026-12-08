@@ -8,7 +8,8 @@ import org.springframework.context.annotation.ComponentScan;
 @ComponentScan({
         "controller",
         "application",
-        "config"
+        "config",
+        "Infrastructure"
 })
 public class SpaceMissionTrackerApplication {
 

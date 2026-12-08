@@ -50,4 +50,32 @@ class SubscriptionServiceTest {
                 service.getSubscriptions().isEmpty()
         );
     }
+
+
+    @Test
+    void shouldRemoveSubscription() {
+
+        SubscriptionService service =
+                new SubscriptionService();
+
+        service.clearSubscriptions();
+
+        service.createSubscription(
+                new Subscription(
+                        "1",
+                        "launch-1",
+                        "ACTIVE"
+                )
+        );
+
+        boolean removed =
+                service.removeSubscription("1");
+
+        assertTrue(removed);
+
+        assertEquals(
+                0,
+                service.getSubscriptions().size()
+        );
+    }
 }

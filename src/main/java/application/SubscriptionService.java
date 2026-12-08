@@ -22,4 +22,17 @@ public class SubscriptionService {
 
         return subscriptions;
     }
+
+    public boolean removeSubscription(String id) {
+
+        return subscriptions.removeIf(
+                subscription ->
+                        subscription.getId().equals(id)
+        );
+    }
+
+    public void clearSubscriptions() {
+        subscriptions.clear();
+    }
+
 }
