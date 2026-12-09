@@ -1,0 +1,53 @@
+@startuml
+'https://plantuml.com/activity-diagram-beta
+
+title Space Mission Tracker - Mission Notification Workflow
+
+|Client|
+start
+:Enter Mission Name;
+:Send POST /notify Request;
+
+|NotificationController|
+:Receive Notification Request;
+:Create MissionUpdateEvent;
+
+|MissionEventPublisher|
+:Publish Mission Event;
+
+|RabbitMQConnectionManager|
+:Retrieve Shared Singleton Instance;
+
+|MissionEventPublisher|
+:Notify Registered Observers;
+
+|NotificationObserver|
+:Receive Mission Update Event;
+
+|RabbitMQPublisher|
+:Publish Mission Update Message;
+
+|RabbitMQ|
+:Queue Mission Update Event;
+
+|RabbitMQConsumer|
+:Consume Mission Update Event;
+
+|NotificationService|
+:Process Mission Update;
+
+|ServiceFactory|
+:Create Notification Strategy;
+
+|NotificationStrategy|
+:Generate Notification;
+
+|NotificationService|
+:Return Notification;
+
+|RabbitMQConsumer|
+:Display Mission Notification;
+
+stop
+
+@enduml

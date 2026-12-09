@@ -6,22 +6,30 @@ actor User
 participant LaunchController
 participant LaunchFacade
 participant CachedLaunchProxy
-participant SpaceXAdapter
-participant "SpaceX API"
+participant SpaceXApiAdapter
+participant "SpaceXNow API"
 
 User -> LaunchController : GET /launches
 
 LaunchController -> LaunchFacade : getLaunches()
 
-LaunchFacade -> CachedLaunchProxy : getLaunches()
+LaunchFacade -> CachedLaunchProxy : fetchLaunches()
 
-CachedLaunchProxy -> SpaceXAdapter : fetchLaunches()
+alt Cache Miss
 
-SpaceXAdapter -> "SpaceX API" : Request Launch Data
+    CachedLaunchProxy -> SpaceXApiAdapter : fetchLaunches()
 
-"SpaceX API" --> SpaceXAdapter : Launch Data
+    SpaceXApiAdapter -> "SpaceXNow API" : Request Launch Data
 
-SpaceXAdapter --> CachedLaunchProxy : Launches
+    "SpaceXNow API" --> SpaceXApiAdapter : Launch Data
+
+    SpaceXApiAdapter --> CachedLaunchProxy : Launches
+
+else Cache Hit
+
+    CachedLaunchProxy --> CachedLaunchProxy : Return Cached Launches
+
+end
 
 CachedLaunchProxy --> LaunchFacade : Launches
 

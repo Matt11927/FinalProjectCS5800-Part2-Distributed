@@ -1,17 +1,45 @@
 @startuml
 'https://plantuml.com/sequence-diagram
 
-participant "Launch Service"
+actor Client
+
+participant NotificationController
+participant MissionEventPublisher
+participant RabbitMQConnectionManager
+participant NotificationObserver
+participant RabbitMQPublisher
 participant RabbitMQ
+participant RabbitMQConsumer
 participant NotificationService
+participant ServiceFactory
 participant NotificationStrategy
 
-"Launch Service" -> RabbitMQ : Publish MissionUpdateEvent
+Client -> NotificationController : POST /notify?missionName=NROL-53
 
-RabbitMQ -> NotificationService : Consume MissionUpdateEvent
+NotificationController -> MissionEventPublisher : publish(event)
 
-NotificationService -> NotificationStrategy : sendNotification()
+MissionEventPublisher -> RabbitMQConnectionManager : getInstance()
 
-NotificationStrategy --> NotificationService : Notification Sent
+MissionEventPublisher -> RabbitMQPublisher : publishMissionUpdate()
+
+MissionEventPublisher -> NotificationObserver : updateEvent(event)
+
+RabbitMQPublisher -> RabbitMQ : Publish MissionUpdateEvent
+
+NotificationController --> Client : Mission notification sent
+
+RabbitMQ -> RabbitMQConsumer : Consume MissionUpdateEvent
+
+RabbitMQConsumer -> NotificationService : notifyMissionUpdate()
+
+NotificationService -> ServiceFactory : createNotificationStrategy()
+
+ServiceFactory --> NotificationService : NotificationStrategy
+
+NotificationService -> NotificationStrategy : createNotification()
+
+NotificationStrategy --> NotificationService : Notification
+
+NotificationService --> RabbitMQConsumer : Notification
 
 @enduml

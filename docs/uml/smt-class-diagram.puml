@@ -1,101 +1,357 @@
 @startuml
-'https://plantuml.com/class-diagram
-
 
 package "Domain" {
 
 class Launch {
-    +id : String
-    +missionName : String
-    +launchDate : String
-    +status : String
+
+    - launchId : String
+    - missionName : String
+    - launchDate : String
+    - launchStatus : String
+
+    + Launch()
+
+    + Launch( launchId : String , missionName : String ,
+    launchDate : String , launchStatus : String )
+
+    + setLaunchId( launchId : String ) : void
+    + setMissionName( missionName : String ) : void
+    + setLaunchDate( launchDate : String ) : void
+    + setLaunchStatus( launchStatus : String ) : void
+
+    + getLaunchId() : String
+    + getMissionName() : String
+    + getLaunchDate() : String
+    + getLaunchStatus() : String
+
 }
 
 class Subscription {
-    +id : String
-    +launchId : String
+
+    - subscriptionId : String
+    - launchId : String
+    - subscriptionStatus : String
+
+    + Subscription()
+
+    + Subscription( subscriptionId : String , launchId : String ,
+    subscriptionStatus : String )
+
+    + setSubscriptionId( subscriptionId : String ) : void
+    + setLaunchId( launchId : String ) : void
+    + setSubscriptionStatus( subscriptionStatus : String ) : void
+
+    + getSubscriptionId() : String
+    + getLaunchId() : String
+    + getSubscriptionStatus() : String
+
 }
 
 class Notification {
-    +message : String
+
+    - message : String
+
+    + Notification()
+
+    + Notification( message : String )
+
+    + getMessage() : String
+
 }
+
+class MissionUpdateEvent {
+
+    - missionName : String
+
+    + MissionUpdateEvent( missionName : String )
+
+    + getMissionName() : String
+}
+
+}
+
+package "Controller" {
+
+class LaunchController {
+
+    - launchFacade : LaunchFacade
+
+    + getLaunches( launchStatus : String ) : List<Launch>
+
+    + getLaunchById( id : String ) : Launch
+
+}
+
+class SubscriptionController {
+
+    - subscriptionService : SubscriptionService
+
+    + createSubscription( subscription : Subscription ) : Subscription
+
+    + getSubscriptions() : List<Subscription>
+
+    + removeSubscription( subscriptionId : String ) : String
+
+}
+
+class NotificationController {
+
+    - publisher : RabbitMQPublisher
+
+    + NotificationController( publisher : RabbitMQPublisher )
+
+    + notifyMission( missionName : String ) : String
 
 }
 
 package "Application" {
 
 class LaunchFacade {
-    +getLaunches()
-    +getLaunchById()
+
+    - adapter : SpaceXAdapter
+
+    + LaunchFacade( adapter : SpaceXAdapter )
+
+    + getLaunches() : List<Launch>
+
+    + getLaunchesByStatus( launchStatus : String ) : List<Launch>
+
+    + getLaunchById( launchId : String ) : Launch
+
 }
 
 class SubscriptionService {
-    +subscribe()
-    +getSubscriptions()
+
+    {static} subscriptions : List<Subscription>
+
+    + createSubscription(subscription : Subscription) : void
+
+    + getSubscriptions() : List<Subscription>
+
+    + removeSubscription(subscriptionId : String) : boolean
+
 }
 
 class NotificationService {
-    +processNotification()
+
+    - strategy : NotificationStrategy
+
+    + NotificationService()
+
+    + notifyMissionUpdate(message : String) : Notification
+
 }
 
-class ServiceFactory {
-    +createNotificationStrategy()
+class MissionEventPublisher {
+
+    - observers : List<MissionObserver>
+
+    - manager : RabbitMQConnectionManager
+
+    - publisher : RabbitMQPublisher
+
+    + MissionEventPublisher()
+
+    + MissionEventPublisher(publisher : RabbitMQPublisher)
+
+    + addObserver(observer : MissionObserver) : void
+
+    + publish(event : MissionUpdateEvent) : void
+
 }
+
+interface MissionObserver {
+    + updateEvent( event : MissionUpdateEvent ) : void
+}
+
+class NotificationObserver {
+
+    - currentEvent : MissionUpdateEvent
+
+    + updateEvent(event : MissionUpdateEvent) : void
+
+    + getCurrentEvent() : MissionUpdateEvent
+
+}
+
+package "Factory" {
+
+class ServiceFactory {
+
+    - ServiceFactory()
+
+    {static} createNotificationStrategy() : NotificationStrategy
+
+}
+
+}
+
+package "Strategy" {
+
+interface NotificationStrategy {
+    + createNotification( message : String ) : Notification
+}
+
+class ConsoleNotificationStrategy {
+
+    + createNotification( message : String ) : Notification
 
 }
 
 package "Infrastructure" {
 
-class SpaceXAdapter {
-    +fetchLaunches()
-    +fetchLaunchById()
+interface SpaceXAdapter {
+
+    + fetchLaunches() : List<Launch>
+
+}
+
+class SpaceXApiAdapter {
+
+    {static} SPACEX_URL : String
+
+    - restTemplate : RestTemplate
+
+    + fetchLaunches() : List<Launch>
+
+}
+
+
+class MockSpaceXAdapter {
+
+    + fetchLaunches() : List<Launch>
+
 }
 
 class CachedLaunchProxy {
-    +getLaunches()
-    +getLaunchById()
+
+    - adapter : SpaceXAdapter
+
+    - cachedLaunches : List<Launch>
+
+    + CachedLaunchProxy( adapter : SpaceXAdapter )
+
+    + fetchLaunches() : List<Launch>
+
+}
+
+class RabbitMQPublisher {
+
+    - rabbitTemplate : RabbitTemplate
+
+    + RabbitMQPublisher( rabbitTemplate : RabbitTemplate )
+
+    + publishMissionUpdate( message : String ) : void
+
+}
+
+
+class RabbitMQConsumer {
+
+    - notificationService : NotificationService
+
+    + receive( message : String ) : void
+
 }
 
 class RabbitMQConnectionManager {
-    -instance
-    +getInstance()
-}
+
+    {static} instance : RabbitMQConnectionManager
+
+    - publishedEvents : int
+
+    - RabbitMQConnectionManager()
+
+    {static} getInstance() : RabbitMQConnectionManager
+
+    + recordPublishedEvent() : void
+
+    + getPublishedEvents() : int
 
 }
 
-package "Strategy Pattern" {
-
-interface NotificationStrategy {
-    +sendNotification()
 }
 
-class ConsoleNotificationStrategy {
-    +sendNotification()
-}
+' -----------------------------
+' Controller Layer
+' -----------------------------
 
-}
+LaunchController --> LaunchFacade
 
-' Facade
-LaunchFacade --> CachedLaunchProxy
+SubscriptionController --> SubscriptionService
 
-' Proxy
+NotificationController --> MissionEventPublisher
+
+' -----------------------------
+' Facade Pattern
+' -----------------------------
+
+LaunchFacade --> SpaceXAdapter
+
+' -----------------------------
+' Adapter Pattern
+' -----------------------------
+
+SpaceXAdapter <|.. SpaceXApiAdapter
+
+SpaceXAdapter <|.. MockSpaceXAdapter
+
+' -----------------------------
+' Proxy Pattern
+' -----------------------------
+
+SpaceXAdapter <|.. CachedLaunchProxy
+
 CachedLaunchProxy --> SpaceXAdapter
 
-' Factory
+' -----------------------------
+' Observer Pattern
+' -----------------------------
+
+MissionObserver <|.. NotificationObserver
+
+MissionEventPublisher --> MissionObserver
+
+MissionEventPublisher --> MissionUpdateEvent
+
+' -----------------------------
+' Singleton Pattern
+' -----------------------------
+
+MissionEventPublisher --> RabbitMQConnectionManager
+
+' -----------------------------
+' RabbitMQ Workflow
+' -----------------------------
+
+MissionEventPublisher --> RabbitMQPublisher
+
+RabbitMQConsumer --> NotificationService
+
+' -----------------------------
+' Factory Pattern
+' -----------------------------
+
+NotificationService --> ServiceFactory
+
 ServiceFactory --> NotificationStrategy
 
-' Strategy
+' -----------------------------
+' Strategy Pattern
+' -----------------------------
+
 NotificationStrategy <|.. ConsoleNotificationStrategy
 
-' Services
-SubscriptionService --> Subscription
-NotificationService --> Notification
+NotificationService --> NotificationStrategy
+
+' -----------------------------
+' Domain Relationships
+' -----------------------------
+
 LaunchFacade --> Launch
 
-' Singleton
-NotificationService --> RabbitMQConnectionManager
-SubscriptionService ----> Subscription
+SubscriptionService --> Subscription
 
-NotificationService ----> NotificationStrategy
+NotificationService --> Notification
 
 @enduml
