@@ -15,37 +15,27 @@ class CachedLaunchProxyTest {
     @Test
     void shouldReturnLaunches() {
 
-        SpaceXAdapter adapter =
-                new MockSpaceXAdapter();
+        SpaceXAdapter adapter = new MockSpaceXAdapter();
 
-        CachedLaunchProxy proxy =
-                new CachedLaunchProxy(adapter);
+        CachedLaunchProxy proxy = new CachedLaunchProxy( adapter );
 
-        List<Launch> launches =
-                proxy.fetchLaunches();
+        List<Launch> launches = proxy.fetchLaunches();
 
         assertNotNull(launches);
-        assertEquals(2, launches.size());
+        assertEquals( 2 , launches.size() );
     }
 
     @Test
     void shouldReturnCachedResult() {
 
-        SpaceXAdapter adapter =
-                new MockSpaceXAdapter();
+        SpaceXAdapter adapter = new MockSpaceXAdapter();
 
-        CachedLaunchProxy proxy =
-                new CachedLaunchProxy(adapter);
+        CachedLaunchProxy proxy = new CachedLaunchProxy( adapter );
 
-        List<Launch> firstCall =
-                proxy.fetchLaunches();
+        List<Launch> firstCall = proxy.fetchLaunches();
 
-        List<Launch> secondCall =
-                proxy.fetchLaunches();
+        List<Launch> secondCall = proxy.fetchLaunches();
 
-        assertSame(
-                firstCall,
-                secondCall
-        );
+        assertSame( firstCall , secondCall );
     }
 }

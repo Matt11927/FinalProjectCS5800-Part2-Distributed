@@ -9,13 +9,11 @@ public class NotificationService {
     private final NotificationStrategy strategy;
 
     public NotificationService() {
-        this.strategy =
-                ServiceFactory.createNotificationStrategy();
+        this.strategy = ServiceFactory.createNotificationStrategy();
     }
 
-    public Notification notifyMissionUpdate(
-            String message) {
-
-        return strategy.createNotification(message);
+    public Notification notifyMissionUpdate( String message ) {
+        return strategy.createNotification( message );
     }
 }
+

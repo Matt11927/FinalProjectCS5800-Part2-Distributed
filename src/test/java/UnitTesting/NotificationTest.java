@@ -10,12 +10,8 @@ class NotificationTest {
     @Test
     void shouldCreateNotification() {
 
-        Notification notification =
-                new Notification("Mission Updated");
+        Notification notification = new Notification( "Mission Updated" );
 
-        assertEquals(
-                "Mission Updated",
-                notification.getMessage()
-        );
+        assertEquals( "Mission Updated", notification.getMessage() );
     }
 }

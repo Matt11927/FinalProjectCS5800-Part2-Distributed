@@ -11,49 +11,31 @@ import java.util.Map;
 @Component
 public class SpaceXApiAdapter implements SpaceXAdapter {
 
-    private static final String SPACEX_URL =
-            "https://api.spacexnow.com/v6/missions/upcoming";
+    private static final String SPACEX_URL = "https://api.spacexnow.com/v6/missions/upcoming";
+
+    private final RestTemplate restTemplate = new RestTemplate();
 
     @Override
     public List<Launch> fetchLaunches() {
 
-        RestTemplate restTemplate =
-                new RestTemplate();
+        List<Launch> launches = new ArrayList<>();
 
-        List<Launch> launches =
-                new ArrayList<>();
+        Object[] response = restTemplate.getForObject( SPACEX_URL, Object[].class );
 
-        Object[] response =
-                restTemplate.getForObject(
-                        SPACEX_URL,
-                        Object[].class
-                );
+        if (response == null) { return launches; }
 
-        if (response == null) {
-            return launches;
+        for ( Object obj : response ) {
+            Map<?, ?> launchData = ( Map<?, ?> ) obj;
+
+            String launchId = String.valueOf( launchData.get( "id" ) );
+
+            String missionName = String.valueOf( launchData.get( "title" ) );
+
+            String launchDate = String.valueOf( launchData.get( "timestamp" ) );
+
+            launches.add( new Launch( launchId, missionName, launchDate, "Upcoming" ) );
         }
-
-        for (Object obj : response) {
-
-            Map<?, ?> launchData =
-                    (Map<?, ?>) obj;
-
-            launches.add(
-                    new Launch(
-                            String.valueOf(
-                                    launchData.get("id")
-                            ),
-                            String.valueOf(
-                                    launchData.get("title")
-                            ),
-                            String.valueOf(
-                                    launchData.get("timestamp")
-                            ),
-                            "Upcoming"
-                    )
-            );
-        }
-
         return launches;
+
     }
 }

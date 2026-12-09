@@ -11,17 +11,10 @@ class NotificationServiceTest {
     @Test
     void shouldGenerateNotification() {
 
-        NotificationService service =
-                new NotificationService();
+        NotificationService service = new NotificationService();
 
-        Notification notification =
-                service.notifyMissionUpdate(
-                        "Mission Updated"
-                );
+        Notification notification = service.notifyMissionUpdate( "Mission Updated" );
 
-        assertEquals(
-                "Mission Updated",
-                notification.getMessage()
-        );
+        assertEquals( "Mission Updated", notification.getMessage() );
     }
 }

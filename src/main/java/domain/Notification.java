@@ -6,11 +6,10 @@ public class Notification {
 
     public Notification() {}
 
-    public Notification(String message) {
+    public Notification( String message ) {
         this.message = message;
     }
 
-    public String getMessage() {
-        return message;
-    }
+    public String getMessage() { return message; }
+
 }

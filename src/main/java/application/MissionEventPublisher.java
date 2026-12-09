@@ -1,5 +1,6 @@
 package application;
 
+import Infrastructure.RabbitMQConnectionManager;
 import Infrastructure.RabbitMQPublisher;
 import domain.MissionUpdateEvent;
 
@@ -8,38 +9,35 @@ import java.util.List;
 
 public class MissionEventPublisher {
 
-    private final List<MissionObserver> observers =
-            new ArrayList<>();
+    private final List<MissionObserver> observers = new ArrayList<>();
 
+    private final RabbitMQConnectionManager manager = RabbitMQConnectionManager.getInstance();
     private RabbitMQPublisher publisher;
 
-    public MissionEventPublisher() {
-    }
+    public MissionEventPublisher() {}
 
-    public MissionEventPublisher(
-            RabbitMQPublisher publisher) {
-
+    public MissionEventPublisher( RabbitMQPublisher publisher ) {
         this.publisher = publisher;
     }
 
 
-    public void attach(
-            MissionObserver observer) {
-
-        observers.add(observer);
+    public void addObserver( MissionObserver observer ) {
+        observers.add( observer );
     }
 
-    public void publish(
-            MissionUpdateEvent event) {
 
-        if (publisher != null) {
-            publisher.publish(
-                    event.getMissionName()
-            );
+
+    public void publish(MissionUpdateEvent event) {
+        manager.recordPublishedEvent();
+
+        if ( publisher != null ) {
+            publisher.publishMissionUpdate( event.getMissionName() );
         }
 
-        for (MissionObserver observer : observers) {
-            observer.update(event);
+        for ( MissionObserver observer : observers ) {
+            observer.updateEvent( event );
         }
     }
+
+
 }

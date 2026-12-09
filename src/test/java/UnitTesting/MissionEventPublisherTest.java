@@ -13,25 +13,16 @@ public class MissionEventPublisherTest {
     @Test
     void shouldNotifyObservers() {
 
-        MissionEventPublisher publisher =
-                new MissionEventPublisher();
+        MissionEventPublisher publisher = new MissionEventPublisher();
 
-        NotificationObserver observer =
-                new NotificationObserver();
+        NotificationObserver observer = new NotificationObserver();
 
-        publisher.attach(observer);
+        publisher.addObserver( observer );
 
-        MissionUpdateEvent event =
-                new MissionUpdateEvent(
-                        "Starlink Mission"
-                );
+        MissionUpdateEvent event = new MissionUpdateEvent( "Starlink Mission" );
 
-        publisher.publish(event);
+        publisher.publish( event );
 
-        assertEquals(
-                "Starlink Mission",
-                observer.getLastEvent()
-                        .getMissionName()
-        );
+        assertEquals( "Starlink Mission", observer.getCurrentEvent().getMissionName() );
     }
 }

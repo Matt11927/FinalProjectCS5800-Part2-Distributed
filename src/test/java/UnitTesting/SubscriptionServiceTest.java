@@ -2,80 +2,44 @@ package UnitTesting;
 
 import application.SubscriptionService;
 import domain.Subscription;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class SubscriptionServiceTest {
 
+    private SubscriptionService service;
+
+    @BeforeEach
+    void setup() {
+        service = new SubscriptionService();
+        service.clearSubscriptions();
+    }
+
     @Test
     void shouldAddSubscription() {
+        service.createSubscription( new Subscription( "1", "launch-1", "ACTIVE" ) );
 
-        SubscriptionService service =
-                new SubscriptionService();
-
-        service.getSubscriptions().clear();
-
-        service.createSubscription(
-                new Subscription(
-                        "1",
-                        "launch-1",
-                        "ACTIVE"
-                )
-        );
-
-        assertEquals(
-                1,
-                service.getSubscriptions().size()
-        );
+        assertEquals( 1 , service.getSubscriptions().size() );
     }
 
     @Test
     void shouldReturnSubscriptions() {
+        service.createSubscription( new Subscription( "1", "launch-1", "ACTIVE" ) );
 
-        SubscriptionService service =
-                new SubscriptionService();
-
-        service.getSubscriptions().clear();
-
-        service.createSubscription(
-                new Subscription(
-                        "1",
-                        "launch-1",
-                        "ACTIVE"
-                )
-        );
-
-        assertFalse(
-                service.getSubscriptions().isEmpty()
-        );
+        assertFalse( service.getSubscriptions().isEmpty() );
     }
-
 
     @Test
     void shouldRemoveSubscription() {
+        service.createSubscription( new Subscription( "1", "launch-1", "ACTIVE" ) );
 
-        SubscriptionService service =
-                new SubscriptionService();
+        boolean removed = service.removeSubscription( "1" );
 
-        service.clearSubscriptions();
+        assertTrue( removed );
 
-        service.createSubscription(
-                new Subscription(
-                        "1",
-                        "launch-1",
-                        "ACTIVE"
-                )
-        );
+        assertEquals( 0 , service.getSubscriptions().size() );
 
-        boolean removed =
-                service.removeSubscription("1");
-
-        assertTrue(removed);
-
-        assertEquals(
-                0,
-                service.getSubscriptions().size()
-        );
     }
 }

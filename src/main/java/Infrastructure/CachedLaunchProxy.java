@@ -8,21 +8,19 @@ public class CachedLaunchProxy implements SpaceXAdapter {
 
     private final SpaceXAdapter adapter;
 
-    private List<Launch> cache;
+    private List<Launch> cachedLaunches;
 
-    public CachedLaunchProxy(
-            SpaceXAdapter adapter) {
-
+    public CachedLaunchProxy( SpaceXAdapter adapter ) {
         this.adapter = adapter;
+
     }
 
     @Override
     public List<Launch> fetchLaunches() {
 
-        if (cache == null) {
-            cache = adapter.fetchLaunches();
+        if (cachedLaunches == null) {
+            cachedLaunches = adapter.fetchLaunches();
         }
-
-        return cache;
+        return cachedLaunches;
     }
 }

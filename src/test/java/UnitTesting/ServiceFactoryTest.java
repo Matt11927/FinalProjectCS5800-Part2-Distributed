@@ -11,9 +11,8 @@ class ServiceFactoryTest {
     @Test
     void shouldCreateNotificationStrategy() {
 
-        NotificationStrategy strategy =
-                ServiceFactory.createNotificationStrategy();
+        NotificationStrategy strategy = ServiceFactory.createNotificationStrategy();
 
-        assertNotNull(strategy);
+        assertNotNull( strategy );
     }
 }

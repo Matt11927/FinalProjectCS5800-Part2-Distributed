@@ -2,45 +2,33 @@ package domain;
 
 public class Subscription {
 
-    private String id;
+    private String subscriptionId;
     private String launchId;
-    private String status;
+    private String subscriptionStatus;
 
-    public Subscription() {
-    }
+    public Subscription() {}
 
-    public Subscription(
-            String id,
-            String launchId,
-            String status) {
-
-        this.id = id;
+    public Subscription( String subscriptionId, String launchId, String subscriptionStatus) {
+        this.subscriptionId = subscriptionId;
         this.launchId = launchId;
-        this.status = status;
+        this.subscriptionStatus = subscriptionStatus;
     }
 
-    public void setId(String id) {
-        this.id = id;
-    }
+    public void setSubscriptionId( String subscriptionId ) { this.subscriptionId = subscriptionId; }
 
-    public void setLaunchId(String launchId) {
-        this.launchId = launchId;
-    }
+    public void setLaunchId( String launchId ) { this.launchId = launchId; }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public void setSubscriptionStatus(String subscriptionStatus) {
+        this.subscriptionStatus = subscriptionStatus;
     }
 
 
-    public String getId() {
-        return id;
+    public String getSubscriptionId() { return subscriptionId; }
+
+    public String getLaunchId() { return launchId; }
+
+    public String getSubscriptionStatus() {
+        return subscriptionStatus;
     }
 
-    public String getLaunchId() {
-        return launchId;
-    }
-
-    public String getStatus() {
-        return status;
-    }
 }

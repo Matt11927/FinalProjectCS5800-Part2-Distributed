@@ -9,43 +9,30 @@ import java.util.List;
 @RestController
 public class SubscriptionController {
 
-    private final SubscriptionService service =
-            new SubscriptionService();
+    private final SubscriptionService subscriptionService = new SubscriptionService();
 
     @PostMapping("/subscriptions")
-    public Subscription createSubscription(
-            @RequestBody Subscription subscription) {
-
-        System.out.println("POST RECEIVED");
-
-        service.createSubscription(subscription);
-
-        System.out.println(
-                service.getSubscriptions().size()
-        );
-
+    public Subscription createSubscription( @RequestBody Subscription subscription ) {
+        subscriptionService.createSubscription( subscription );
         return subscription;
+
     }
 
     @GetMapping("/subscriptions")
     public List<Subscription> getSubscriptions() {
+        return subscriptionService.getSubscriptions();
 
-        return service.getSubscriptions();
     }
 
     @DeleteMapping("/subscriptions/{id}")
-    public String removeSubscription(
-            @PathVariable String id) {
+    public String removeSubscription( @PathVariable( "id" ) String subscriptionId ) {
 
-        boolean removed =
-                service.removeSubscription(id);
+        boolean removed = subscriptionService.removeSubscription( subscriptionId );
 
         if (removed) {
-            return "Subscription removed";
+        return "Subscription removed";
         }
 
         return "Subscription not found";
     }
-
-
 }

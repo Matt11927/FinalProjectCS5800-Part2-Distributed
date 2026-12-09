@@ -2,19 +2,16 @@ package application;
 
 import domain.MissionUpdateEvent;
 
-public class NotificationObserver
-        implements MissionObserver {
+public class NotificationObserver implements MissionObserver {
 
-    private MissionUpdateEvent lastEvent;
+    private MissionUpdateEvent currentEvent;
 
     @Override
-    public void update(
-            MissionUpdateEvent event) {
-
-        this.lastEvent = event;
+    public void updateEvent( MissionUpdateEvent event ) {
+        this.currentEvent = event;
     }
 
-    public MissionUpdateEvent getLastEvent() {
-        return lastEvent;
-    }
+    public MissionUpdateEvent getCurrentEvent() { return currentEvent; }
+
 }
+

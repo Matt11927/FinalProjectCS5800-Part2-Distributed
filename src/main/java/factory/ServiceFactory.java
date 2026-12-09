@@ -5,8 +5,7 @@ import Strategy.NotificationStrategy;
 
 public class ServiceFactory {
 
-    private ServiceFactory() {
-    }
+    private ServiceFactory() {}
 
     public static NotificationStrategy createNotificationStrategy() {
         return new ConsoleNotificationStrategy();

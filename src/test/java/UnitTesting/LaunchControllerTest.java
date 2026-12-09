@@ -10,10 +10,9 @@ class LaunchControllerTest {
     @Test
     void shouldCreateController() {
 
-        LaunchController controller =
-                new LaunchController();
+        LaunchController controller = new LaunchController();
 
-        assertNotNull(controller);
+        assertNotNull( controller );
     }
 
 }

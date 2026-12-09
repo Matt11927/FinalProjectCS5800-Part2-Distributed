@@ -18,81 +18,56 @@ class LaunchFacadeTest {
     @Test
     void shouldReturnLaunches() {
 
-        LaunchFacade facade = new LaunchFacade(adapter);
+        LaunchFacade facade = new LaunchFacade( adapter );
 
         List<Launch> launches = facade.getLaunches();
 
-        assertNotNull(launches);
-        assertEquals(2, launches.size());
+        assertNotNull( launches );
+        assertEquals( 2 , launches.size() );
     }
 
     @Test
     void shouldContainMissionName() {
 
-        LaunchFacade facade = new LaunchFacade(adapter);
+        LaunchFacade facade = new LaunchFacade( adapter );
 
-        Launch launch = facade.getLaunches().get(0);
+        Launch launch = facade.getLaunches().get( 0 );
 
-        assertEquals(
-                "Starlink Mission",
-                launch.getMissionName()
-        );
+        assertEquals( "Starlink Mission" , launch.getMissionName() );
     }
 
     @Test
     void shouldReturnUpcomingStatus() {
 
-        LaunchFacade facade = new LaunchFacade(adapter);
+        LaunchFacade facade = new LaunchFacade( adapter );
 
-        Launch launch = facade.getLaunches().get(0);
+        Launch launch = facade.getLaunches().get( 0 );
 
-        assertEquals(
-                "Upcoming",
-                launch.getStatus()
-        );
+        assertEquals( "Upcoming", launch.getLaunchStatus() );
     }
 
     @Test
     void shouldReturnLaunchById() {
 
-        LaunchFacade facade = new LaunchFacade(adapter);
+        LaunchFacade facade = new LaunchFacade( adapter );
 
-        Launch launch =
-                facade.getLaunchById("1");
+        Launch launch = facade.getLaunchById( "1" );
 
-        assertNotNull(launch);
+        assertNotNull( launch );
 
-        assertEquals(
-                "Starlink Mission",
-                launch.getMissionName()
-        );
+        assertEquals( "Starlink Mission", launch.getMissionName() );
     }
 
     @Test
     void shouldFilterLaunchesByStatus() {
 
-        LaunchFacade facade =
-                new LaunchFacade(
-                        new MockSpaceXAdapter()
-                );
+        LaunchFacade facade = new LaunchFacade( new MockSpaceXAdapter() );
 
-        List<Launch> launches =
-                facade.getLaunchesByStatus(
-                        "Upcoming"
-                );
+        List<Launch> launches = facade.getLaunchesByStatus( "Upcoming" );
 
-        assertFalse(
-                launches.isEmpty()
-        );
+        assertFalse( launches.isEmpty() );
 
-        assertTrue(
-                launches.stream()
-                        .allMatch(
-                                launch ->
-                                        launch.getStatus()
-                                                .equals("Upcoming")
-                        )
-        );
+        assertTrue( launches.stream().allMatch( launch -> launch.getLaunchStatus().equals( "Upcoming" ) ) );
     }
 
 

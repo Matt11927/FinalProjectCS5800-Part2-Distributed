@@ -10,10 +10,9 @@ public class SubscriptionControllerTest {
     @Test
     void shouldCreateController() {
 
-        SubscriptionController controller =
-                new SubscriptionController();
+        SubscriptionController controller = new SubscriptionController();
 
-        assertNotNull(controller);
+        assertNotNull( controller );
     }
 
 }

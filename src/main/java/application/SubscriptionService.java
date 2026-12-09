@@ -7,32 +7,19 @@ import java.util.List;
 
 public class SubscriptionService {
 
-    private static final List<Subscription>
-            subscriptions =
-            new ArrayList<>();
+    private static final List<Subscription> subscriptions = new ArrayList<>();
 
-    public void createSubscription(
-            Subscription subscription) {
-
-        subscriptions.add(subscription);
+    public void createSubscription( Subscription subscription ) {
+        subscriptions.add( subscription );
     }
 
-    public List<Subscription>
-    getSubscriptions() {
+    public List<Subscription> getSubscriptions() { return new ArrayList<>( subscriptions ); }
 
-        return subscriptions;
+    public boolean removeSubscription( String subscriptionId ) {
+        return subscriptions.removeIf( subscription -> subscription.getSubscriptionId().equals( subscriptionId ) );
+
     }
 
-    public boolean removeSubscription(String id) {
-
-        return subscriptions.removeIf(
-                subscription ->
-                        subscription.getId().equals(id)
-        );
-    }
-
-    public void clearSubscriptions() {
-        subscriptions.clear();
-    }
+    public void clearSubscriptions() { subscriptions.clear(); }
 
 }

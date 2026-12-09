@@ -10,12 +10,10 @@ class RabbitMQConnectionManagerTest {
     @Test
     void shouldReturnSameInstance() {
 
-        RabbitMQConnectionManager instance1 =
-                RabbitMQConnectionManager.getInstance();
+        RabbitMQConnectionManager instance1 = RabbitMQConnectionManager.getInstance();
 
-        RabbitMQConnectionManager instance2 =
-                RabbitMQConnectionManager.getInstance();
+        RabbitMQConnectionManager instance2 = RabbitMQConnectionManager.getInstance();
 
-        assertSame(instance1, instance2);
+        assertSame( instance1 , instance2 );
     }
 }

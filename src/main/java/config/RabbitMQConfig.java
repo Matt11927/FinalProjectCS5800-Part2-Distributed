@@ -7,11 +7,8 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RabbitMQConfig {
 
-    public static final String QUEUE_NAME =
-            "mission-updates";
+    public static final String missionQueueName = "mission-updates";
 
     @Bean
-    public Queue queue() {
-        return new Queue(QUEUE_NAME);
-    }
+    public Queue missionQueue() { return new Queue( missionQueueName ); }
 }

@@ -18,8 +18,8 @@ class SpaceXAdapterTest {
 
         List<Launch> launches = adapter.fetchLaunches();
 
-        assertNotNull(launches);
-        assertFalse(launches.isEmpty());
+        assertNotNull( launches );
+        assertFalse( launches.isEmpty() );
     }
 
     @Test
@@ -29,7 +29,7 @@ class SpaceXAdapterTest {
 
         List<Launch> launches = adapter.fetchLaunches();
 
-        assertEquals(2, launches.size());
+        assertEquals( 2 , launches.size() );
     }
 
     @Test
@@ -39,9 +39,6 @@ class SpaceXAdapterTest {
 
         List<Launch> launches = adapter.fetchLaunches();
 
-        assertEquals(
-                "Starlink Mission",
-                launches.get(0).getMissionName()
-        );
+        assertEquals( "Starlink Mission" , launches.get(0).getMissionName() );
     }
 }

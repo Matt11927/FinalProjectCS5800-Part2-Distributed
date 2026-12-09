@@ -2,53 +2,36 @@ package domain;
 
 public class Launch {
 
-    private String id;
+    private String launchId;
     private String missionName;
     private String launchDate;
-    private String status;
+    private String launchStatus;
 
-    public Launch() {
-    }
+    public Launch() {}
 
-    public Launch(String id,
-                  String missionName,
-                  String launchDate,
-                  String status) {
-        this.id = id;
+    public Launch( String launchId, String missionName, String launchDate, String launchStatus ) {
+        this.launchId = launchId;
         this.missionName = missionName;
         this.launchDate = launchDate;
-        this.status = status;
+        this.launchStatus = launchStatus;
     }
 
-    public String getId() {
-        return id;
-    }
+    public void setLaunchId( String launchId ) { this.launchId = launchId; }
 
-    public String getMissionName() {
-        return missionName;
-    }
+    public void setMissionName( String missionName ) { this.missionName = missionName; }
 
-    public String getLaunchDate() {
-        return launchDate;
-    }
+    public void setLaunchDate( String launchDate ) { this.launchDate = launchDate; }
 
-    public String getStatus() {
-        return status;
-    }
+    public void setLaunchStatus( String launchStatus ) { this.launchStatus = launchStatus; }
 
-    public void setId(String id) {
-        this.id = id;
-    }
 
-    public void setMissionName(String missionName) {
-        this.missionName = missionName;
-    }
+    public String getLaunchId() { return launchId; }
 
-    public void setLaunchDate(String launchDate) {
-        this.launchDate = launchDate;
-    }
+    public String getMissionName() { return missionName; }
 
-    public void setStatus(String status) {
-        this.status = status;
-    }
+    public String getLaunchDate() { return launchDate; }
+
+    public String getLaunchStatus() { return launchStatus; }
+
+
 }

@@ -13,14 +13,8 @@ class NotificationStrategyTest {
 
         NotificationStrategy strategy = new Strategy.ConsoleNotificationStrategy();
 
-        Notification notification =
-                strategy.createNotification(
-                        "Launch Delayed"
-                );
+        Notification notification = strategy.createNotification( "Launch Delayed" );
 
-        assertEquals(
-                "Launch Delayed",
-                notification.getMessage()
-        );
+        assertEquals( "Launch Delayed", notification.getMessage() );
     }
 }

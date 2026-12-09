@@ -1,20 +1,18 @@
 package Infrastructure;
 
+import application.NotificationService;
 import config.RabbitMQConfig;
+import domain.Notification;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 
 @Component
 public class RabbitMQConsumer {
 
-    @RabbitListener(
-            queues = RabbitMQConfig.QUEUE_NAME
-    )
-    public void receive(String message) {
+    private final NotificationService notificationService = new NotificationService();
 
-        System.out.println(
-                "Mission notification received: "
-                        + message
-        );
+    @RabbitListener( queues = RabbitMQConfig.missionQueueName )
+    public void receive( String message ) {
+        Notification notification = notificationService.notifyMissionUpdate( message );
     }
 }

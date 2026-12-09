@@ -9,17 +9,12 @@ public class RabbitMQPublisher {
 
     private final RabbitTemplate rabbitTemplate;
 
-    public RabbitMQPublisher(
-            RabbitTemplate rabbitTemplate) {
-
+    public RabbitMQPublisher( RabbitTemplate rabbitTemplate ) {
         this.rabbitTemplate = rabbitTemplate;
+
     }
 
-    public void publish(String message) {
-
-        rabbitTemplate.convertAndSend(
-                RabbitMQConfig.QUEUE_NAME,
-                message
-        );
+    public void publishMissionUpdate( String message ) {
+        rabbitTemplate.convertAndSend( RabbitMQConfig.missionQueueName , message );
     }
 }

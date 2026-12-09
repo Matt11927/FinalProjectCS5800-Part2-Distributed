@@ -9,31 +9,21 @@ public class LaunchFacade {
 
     private final SpaceXAdapter adapter;
 
-    public LaunchFacade(SpaceXAdapter adapter) {
+    public LaunchFacade( SpaceXAdapter adapter ) {
         this.adapter = adapter;
     }
 
-    public List<Launch> getLaunches() {
-        return adapter.fetchLaunches();
+    public List<Launch> getLaunches() { return adapter.fetchLaunches(); }
+
+    public List<Launch> getLaunchesByStatus( String launchStatus ) {
+
+        return adapter.fetchLaunches().stream()
+                .filter( launch -> launch.getLaunchStatus().equalsIgnoreCase( launchStatus ) ).toList();
     }
 
-    public List<Launch> getLaunchesByStatus(
-            String status) {
+    public Launch getLaunchById( String launchId ) {
 
-        return adapter.fetchLaunches()
-                .stream()
-                .filter(launch ->
-                        launch.getStatus()
-                                .equalsIgnoreCase(status))
-                .toList();
-    }
-
-    public Launch getLaunchById(String id) {
-
-        return adapter.fetchLaunches()
-                .stream()
-                .filter(launch -> launch.getId().equals(id))
-                .findFirst()
-                .orElse(null);
+        return adapter.fetchLaunches().stream()
+                .filter( launch -> launch.getLaunchId().equals( launchId ) ).findFirst().orElse( null );
     }
 }

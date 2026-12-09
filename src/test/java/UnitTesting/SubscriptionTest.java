@@ -10,16 +10,8 @@ class SubscriptionTest {
     @Test
     void shouldCreateSubscription() {
 
-        Subscription subscription =
-                new Subscription(
-                        "1",
-                        "launch-1",
-                        "ACTIVE"
-                );
+        Subscription subscription = new Subscription( "1", "launch-1", "ACTIVE" );
 
-        assertEquals(
-                "launch-1",
-                subscription.getLaunchId()
-        );
+        assertEquals( "launch-1", subscription.getLaunchId() );
     }
 }
